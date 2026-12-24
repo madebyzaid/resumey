@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #e5e7eb; }
+
+/* ---------- layout ---------- */
+.app { display: flex; gap: 16px; padding: 16px; }
+#form { flex: 1; background: #fff; padding: 16px; border-radius: 8px;
+        height: calc(100vh - 32px); overflow-y: auto; }
+#preview { flex: 1; background: #fff; padding: 32px; min-height: 297mm; }
+
+/* ---------- form ---------- */
+#form input, #form textarea, #form select { width: 100%; margin: 4px 0; padding: 8px; }
+#form input[type=color] { width: 60px; padding: 0; }
+.row { display: flex; gap: 10px; }
+.entry { border: 1px solid #ccc; padding: 8px; margin: 8px 0; border-radius: 6px; }
+button { padding: 8px 12px; cursor: pointer; }
+.download { display: block; margin-top: 20px; background: #111; color: #fff; border: 0; }
+
+/* ---------- preview (shared) ---------- */
+#preview h1 { margin: 0; color: var(--accent); }
+#preview h2 { color: var(--accent); font-size: 16px; margin: 20px 0 6px; }
+#preview p { margin: 4px 0; }
+.date { float: right; color: #555; }
+.chip { display: inline-block; background: var(--accent); color: #fff;
+        padding: 2px 10px; border-radius: 10px; margin: 2px; font-size: 13px; }
+
+/* ---------- template 1: classic ---------- */
+#preview.classic header { text-align: center; }
+#preview.classic h2 { border-bottom: 2px solid var(--accent); }
+
+/* ---------- template 2: modern ---------- */
+#preview.modern header { background: var(--accent); color: #fff; padding: 20px; margin: -32px -32px 0; }
+#preview.modern h1 { color: #fff; }
+#preview.modern h2 { border-left: 5px solid var(--accent); padding-left: 8px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 800px) {
+  .app { flex-direction: column; }
+  #form { height: auto; }
+}
+
+/* ---------- print: only the resume, on A4 ---------- */
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  #form { display: none; }
+  .app { display: block; padding: 0; }
+  #preview { padding: 32px; min-height: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

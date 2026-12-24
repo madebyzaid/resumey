@@ -1,9 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Resumey: Resume Builder</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" href="logo.ico">
-    </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <form id="form" onsubmit="return false">
+      <h2>Resume Builder</h2>
+
+      <div class="row">
+        <label>Template
+          <select id="template">
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+          </select>
+        </label>
+        <label>Color <input type="color" id="color"></label>
+        <label>Font
+          <select id="font">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Courier New', monospace">Courier</option>
+          </select>
+        </label>
+      </div>
+
+      <h3>Personal Details</h3>
+      <input id="name" placeholder="Full name">
+      <input id="email" placeholder="Email">
+      <input id="phone" placeholder="Phone">
+      <textarea id="summary" placeholder="Short summary"></textarea>
+
+      <h3>Skills</h3>
+      <input id="skills" placeholder="Comma separated: HTML, CSS, JavaScript">
+
+      <h3>Education</h3>
+      <div id="education"></div>
+      <button type="button" data-add="education">+ Add education</button>
+
+      <h3>Projects</h3>
+      <div id="projects"></div>
+      <button type="button" data-add="projects">+ Add project</button>
+
+      <h3>Experience</h3>
+      <div id="experience"></div>
+      <button type="button" data-add="experience">+ Add experience</button>
+
+      <button type="button" class="download" onclick="window.print()">Download PDF</button>
+    </form>
+
+    <div id="preview"></div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
 </html>
